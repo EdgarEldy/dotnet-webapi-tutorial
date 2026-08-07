@@ -2,6 +2,10 @@ using DotnetWebApiTutorial.Data;
 using DotnetWebApiTutorial.Dtos.Common;
 using DotnetWebApiTutorial.Mapping;
 using DotnetWebApiTutorial.Middleware;
+using DotnetWebApiTutorial.Repositories.Implementations;
+using DotnetWebApiTutorial.Repositories.Interfaces;
+using DotnetWebApiTutorial.Services.Implementations;
+using DotnetWebApiTutorial.Services.Interfaces;
 using FluentValidation;
 using FluentValidation.AspNetCore;
 using Mapster;
@@ -25,6 +29,10 @@ if (!builder.Environment.IsEnvironment("Testing"))
 builder.Services.AddControllers();
 builder.Services.AddValidatorsFromAssemblyContaining<Program>();
 builder.Services.AddFluentValidationAutoValidation();
+
+// Repositories and services
+builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
+builder.Services.AddScoped<ICategoryService, CategoryService>();
 
 // Mapster
 var mapsterConfig = TypeAdapterConfig.GlobalSettings;
