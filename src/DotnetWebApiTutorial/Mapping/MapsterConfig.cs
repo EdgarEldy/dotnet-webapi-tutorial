@@ -1,6 +1,8 @@
 using DotnetWebApiTutorial.Dtos.Category;
+using DotnetWebApiTutorial.Dtos.Product;
 using Mapster;
 using CategoryModel = DotnetWebApiTutorial.Models.Category;
+using ProductModel = DotnetWebApiTutorial.Models.Product;
 
 namespace DotnetWebApiTutorial.Mapping;
 
@@ -14,5 +16,8 @@ public static class MapsterConfig
         // surface discoverable in one place as more entities are added.
         config.NewConfig<CategoryModel, CategoryResponse>();
         config.NewConfig<CategoryRequest, CategoryModel>();
+
+        config.NewConfig<ProductModel, ProductResponse>();
+        config.NewConfig<ProductRequest, ProductModel>();
     }
 }
