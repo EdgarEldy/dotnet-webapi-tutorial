@@ -373,15 +373,15 @@ Controllers style (`[ApiController]`). Depends on `feature/categories` (a produc
 
 ### Tasks
 
-- [ ] `Product` model and EF Core configuration (one-to-many relationship with `Category`)
-- [ ] `IProductRepository` + EF Core-based implementation
-- [ ] DTOs, Mapster mapping configuration, FluentValidation validator
-- [ ] `IProductService` interface + implementation (contract/implementation pattern, injected via the built-in DI container)
-- [ ] Business rule: deleting a category that still has products is forbidden (`BusinessRuleException`) — extends `CategoryService.Delete` now that `Product` exists
-- [ ] `ProductController`
-- [ ] Unit tests (Moq): `ProductService`: `GetAll` returns paginated results (including `categoryId` filter); `GetById` returns the item for a valid id and throws `ResourceNotFoundException` for an unknown one; `Create`/`Update` map and persist correctly; `CategoryService.Delete` on a category with products throws `BusinessRuleException`
-- [ ] Integration tests (Testcontainers PostgreSQL): `ProductRepository`: pagination query, category→product relationship loads correctly, unique/FK constraints are enforced by the database
-- [ ] E2E tests (`WebApplicationFactory` + `HttpClient`): full CRUD lifecycle on `/api/v1/products`; `categoryId` filter on the products list; 404 `ApiResponse` for an unknown id; 422 `ApiResponse` when deleting a category that still has products
+- [x] `Product` model and EF Core configuration (one-to-many relationship with `Category`)
+- [x] `IProductRepository` + EF Core-based implementation
+- [x] DTOs, Mapster mapping configuration, FluentValidation validator
+- [x] `IProductService` interface + implementation (contract/implementation pattern, injected via the built-in DI container)
+- [x] Business rule: deleting a category that still has products is forbidden (`BusinessRuleException`) — extends `CategoryService.Delete` now that `Product` exists
+- [x] `ProductController`
+- [x] Unit tests (Moq): `ProductService`: `GetAll` returns paginated results (including `categoryId` filter); `GetById` returns the item for a valid id and throws `ResourceNotFoundException` for an unknown one; `Create`/`Update` map and persist correctly; `CategoryService.Delete` on a category with products throws `BusinessRuleException`
+- [x] Integration tests (Testcontainers PostgreSQL): `ProductRepository`: pagination query, category→product relationship loads correctly, unique/FK constraints are enforced by the database
+- [x] E2E tests (`WebApplicationFactory` + `HttpClient`): full CRUD lifecycle on `/api/v1/products`; `categoryId` filter on the products list; 404 `ApiResponse` for an unknown id; 422 `ApiResponse` when deleting a category that still has products
 
 ## feature/customers
 
