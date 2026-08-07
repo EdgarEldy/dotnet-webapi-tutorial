@@ -1,7 +1,9 @@
 using DotnetWebApiTutorial.Dtos.Category;
+using DotnetWebApiTutorial.Dtos.Customer;
 using DotnetWebApiTutorial.Dtos.Product;
 using Mapster;
 using CategoryModel = DotnetWebApiTutorial.Models.Category;
+using CustomerModel = DotnetWebApiTutorial.Models.Customer;
 using ProductModel = DotnetWebApiTutorial.Models.Product;
 
 namespace DotnetWebApiTutorial.Mapping;
@@ -19,5 +21,8 @@ public static class MapsterConfig
 
         config.NewConfig<ProductModel, ProductResponse>();
         config.NewConfig<ProductRequest, ProductModel>();
+
+        config.NewConfig<CustomerModel, CustomerResponse>();
+        config.NewConfig<CustomerRequest, CustomerModel>();
     }
 }
