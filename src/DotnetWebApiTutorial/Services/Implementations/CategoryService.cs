@@ -8,7 +8,10 @@ using CategoryModel = DotnetWebApiTutorial.Models.Category;
 
 namespace DotnetWebApiTutorial.Services.Implementations;
 
-public class CategoryService(ICategoryRepository repository, IMapper mapper) : ICategoryService
+public class CategoryService(
+    ICategoryRepository repository,
+    IProductRepository productRepository,
+    IMapper mapper) : ICategoryService
 {
     public async Task<PageResponse<CategoryResponse>> GetAllAsync(int page, int pageSize)
     {
@@ -54,6 +57,11 @@ public class CategoryService(ICategoryRepository repository, IMapper mapper) : I
     {
         var category = await repository.GetByIdAsync(id)
             ?? throw new ResourceNotFoundException($"Category with id {id} was not found.");
+
+        if (await productRepository.ExistsByCategoryIdAsync(id))
+        {
+            throw new BusinessRuleException($"Category with id {id} cannot be deleted because it still has products.");
+        }
 
         await repository.DeleteAsync(category);
     }
