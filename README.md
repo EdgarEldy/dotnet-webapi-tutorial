@@ -311,26 +311,26 @@ Technical foundation: project scaffolding, EF Core/PostgreSQL setup, Docker, CI.
 
 ### Tasks
 
-- [ ] Create the solution (`dotnet new sln`) and the Web API project (`dotnet new webapi` targeting .NET 10)
-- [ ] NuGet packages: `Microsoft.EntityFrameworkCore.Design`, `Npgsql.EntityFrameworkCore.PostgreSQL`, `FluentValidation.AspNetCore`, `Mapster`, `Mapster.DependencyInjection`, `Swashbuckle.AspNetCore`, `Microsoft.AspNetCore.Authentication.JwtBearer`, `Microsoft.AspNetCore.Identity.EntityFrameworkCore`, `MailKit`
-- [ ] Test packages: `xunit`, `Moq`, `Microsoft.AspNetCore.Mvc.Testing`, `Testcontainers.PostgreSql`
-- [ ] Package layout above (`Controllers`, `Endpoints`, `Models`, `Dtos`, `Services`, `Repositories`, `Data`, `Middleware`, `Exceptions`)
-- [ ] `AppDbContext` with `DbSet<T>` for each entity, `Configurations/` folder with Fluent API mapping (no data annotations on the models themselves, to keep persistence concerns out of the domain classes)
-- [ ] `appsettings.json`/`appsettings.Development.json`: PostgreSQL connection string, JWT settings placeholders, SMTP settings placeholders (`Smtp:Host`, `Smtp:Port`, `Smtp:User`, `Smtp:Password`, `Smtp:From`), and app base URL used to build activation/reset links (`AppUrl:Frontend`)
-- [ ] Initial EF Core migration (`dotnet ef migrations add InitialCreate`)
-- [ ] `ExceptionHandlingMiddleware`, `ApiResponse<T>`, `PageResponse<T>`
-- [ ] `Program.cs`: `app.MapFallback(...)` returning a 404 `ApiResponse<object?>.Fail("Resource not found")` for any unmatched route, so an unknown URL stays consistent with the rest of the API's response envelope instead of falling back to the framework's plain 404
-- [ ] `MapsterConfig`: explicit `TypeAdapterConfig` registrations where property names diverge, registered in DI (`services.AddMapster()`)
-- [ ] Swagger UI configuration, including the "Authorize" button (Bearer JWT) for later use in `feature/auth`
-- [ ] ASP.NET Core Health Checks (`/health`)
-- [ ] `docker-compose.yml` (API + PostgreSQL), `Dockerfile` (multi-stage)
-- [ ] `.github/workflows/ci.yml`: `dotnet build` + `dotnet test`
-- [ ] `.github/workflows/pr-checks.yml`: validates every commit message on the PR range against the Conventional Commits pattern
-- [ ] `.github/PULL_REQUEST_TEMPLATE.md`: branch, task checklist, commit summary, test checklist, code review checklist
-- [ ] Test project scaffolding: `tests/DotnetWebApiTutorial.Tests` with `Controllers/`, `Endpoints/`, `Services/`, `Repositories/` folders wired into the solution
-- [ ] Unit tests: `ExceptionHandlingMiddleware` maps `ResourceNotFoundException` to 404, a FluentValidation failure to 400 with a field-level error list, `BusinessRuleException` to 422, and any other exception to 500, always inside an `ApiResponse<object?>` with `Success = false`
-- [ ] E2E test: `GET /health` returns 200
-- [ ] E2E test: an unmatched route returns 404 with the `ApiResponse<object?>` shape (`Success = false`), via the `MapFallback` handler
+- [x] Create the solution (`dotnet new sln`) and the Web API project (`dotnet new webapi` targeting .NET 10)
+- [x] NuGet packages: `Microsoft.EntityFrameworkCore.Design`, `Npgsql.EntityFrameworkCore.PostgreSQL`, `FluentValidation.AspNetCore`, `Mapster`, `Mapster.DependencyInjection`, `Swashbuckle.AspNetCore`, `Microsoft.AspNetCore.Authentication.JwtBearer`, `Microsoft.AspNetCore.Identity.EntityFrameworkCore`, `MailKit`
+- [x] Test packages: `xunit`, `Moq`, `Microsoft.AspNetCore.Mvc.Testing`, `Testcontainers.PostgreSql`
+- [x] Package layout above (`Controllers`, `Endpoints`, `Models`, `Dtos`, `Services`, `Repositories`, `Data`, `Middleware`, `Exceptions`)
+- [x] `AppDbContext` with `DbSet<T>` for each entity, `Configurations/` folder with Fluent API mapping (no data annotations on the models themselves, to keep persistence concerns out of the domain classes)
+- [x] `appsettings.json`/`appsettings.Development.json`: PostgreSQL connection string, JWT settings placeholders, SMTP settings placeholders (`Smtp:Host`, `Smtp:Port`, `Smtp:User`, `Smtp:Password`, `Smtp:From`), and app base URL used to build activation/reset links (`AppUrl:Frontend`)
+- [x] Initial EF Core migration (`dotnet ef migrations add InitialCreate`)
+- [x] `ExceptionHandlingMiddleware`, `ApiResponse<T>`, `PageResponse<T>`
+- [x] `Program.cs`: `app.MapFallback(...)` returning a 404 `ApiResponse<object?>.Fail("Resource not found")` for any unmatched route, so an unknown URL stays consistent with the rest of the API's response envelope instead of falling back to the framework's plain 404
+- [x] `MapsterConfig`: explicit `TypeAdapterConfig` registrations where property names diverge, registered in DI (`services.AddMapster()`)
+- [x] Swagger UI configuration, including the "Authorize" button (Bearer JWT) for later use in `feature/auth`
+- [x] ASP.NET Core Health Checks (`/health`)
+- [x] `docker-compose.yml` (API + PostgreSQL), `Dockerfile` (multi-stage)
+- [x] `.github/workflows/ci.yml`: `dotnet build` + `dotnet test`
+- [x] `.github/workflows/pr-checks.yml`: validates every commit message on the PR range against the Conventional Commits pattern
+- [x] `.github/PULL_REQUEST_TEMPLATE.md`: branch, task checklist, commit summary, test checklist, code review checklist
+- [x] Test project scaffolding: `tests/DotnetWebApiTutorial.Tests` with `Controllers/`, `Endpoints/`, `Services/`, `Repositories/` folders wired into the solution
+- [x] Unit tests: `ExceptionHandlingMiddleware` maps `ResourceNotFoundException` to 404, a FluentValidation failure to 400 with a field-level error list, `BusinessRuleException` to 422, and any other exception to 500, always inside an `ApiResponse<object?>` with `Success = false`
+- [x] E2E test: `GET /health` returns 200
+- [x] E2E test: an unmatched route returns 404 with the `ApiResponse<object?>` shape (`Success = false`), via the `MapFallback` handler
 
 ## feature/categories
 
