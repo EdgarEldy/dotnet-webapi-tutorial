@@ -13,6 +13,7 @@ namespace DotnetWebApiTutorial.Tests.Services;
 public class CategoryServiceTests
 {
     private readonly Mock<ICategoryRepository> _repositoryMock = new();
+    private readonly Mock<IProductRepository> _productRepositoryMock = new();
     private readonly CategoryService _sut;
 
     public CategoryServiceTests()
@@ -21,7 +22,14 @@ public class CategoryServiceTests
         MapsterConfig.RegisterMappings(config);
         IMapper mapper = new Mapper(config);
 
-        _sut = new CategoryService(_repositoryMock.Object, mapper);
+        // Default: no products reference the category, so existing delete
+        // tests continue to exercise the happy path. Tests that need the
+        // business-rule branch override this per-test.
+        _productRepositoryMock
+            .Setup(r => r.ExistsByCategoryIdAsync(It.IsAny<long>()))
+            .ReturnsAsync(false);
+
+        _sut = new CategoryService(_repositoryMock.Object, _productRepositoryMock.Object, mapper);
     }
 
     [Fact]
@@ -135,6 +143,18 @@ public class CategoryServiceTests
         _repositoryMock.Setup(r => r.GetByIdAsync(99)).ReturnsAsync((Category?)null);
 
         await Assert.ThrowsAsync<ResourceNotFoundException>(() => _sut.DeleteAsync(99));
+
+        _repositoryMock.Verify(r => r.DeleteAsync(It.IsAny<Category>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task DeleteAsync_ThrowsBusinessRuleException_WhenCategoryStillHasProducts()
+    {
+        var existing = new Category { Id = 1, CategoryName = "Books" };
+        _repositoryMock.Setup(r => r.GetByIdAsync(1)).ReturnsAsync(existing);
+        _productRepositoryMock.Setup(r => r.ExistsByCategoryIdAsync(1)).ReturnsAsync(true);
+
+        await Assert.ThrowsAsync<BusinessRuleException>(() => _sut.DeleteAsync(1));
 
         _repositoryMock.Verify(r => r.DeleteAsync(It.IsAny<Category>()), Times.Never);
     }
