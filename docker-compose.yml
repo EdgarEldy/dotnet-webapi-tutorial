@@ -1,0 +1,33 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "${API_PORT}:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__DefaultConnection: "Host=${POSTGRES_HOST};Port=${POSTGRES_PORT};Database=${POSTGRES_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}"
+      Jwt__Key: "${JWT_KEY}"
+      Jwt__Issuer: "${JWT_ISSUER}"
+      Jwt__Audience: "${JWT_AUDIENCE}"
+      Jwt__ExpiryMinutes: "${JWT_EXPIRY_MINUTES}"
+      Smtp__Host: "${SMTP_HOST}"
+      Smtp__Port: "${SMTP_PORT}"
+      Smtp__User: "${SMTP_USER}"
+      Smtp__Password: "${SMTP_PASSWORD}"
+      Smtp__From: "${SMTP_FROM}"
+      AppUrl__Frontend: "${APP_URL_FRONTEND}"
+    networks:
+      - pg_net
+    extra_hosts:
+      # Lets the container reach the already-running "mailhog" container via
+      # its host-published SMTP port, since mailhog sits on the default
+      # bridge network (no container-name DNS) rather than on pg_net.
+      - "host.docker.internal:host-gateway"
+
+networks:
+  # Reuses the already-running shared "postgres_main" Postgres container
+  # instead of spinning up a dedicated Postgres service.
+  pg_net:
+    external: true

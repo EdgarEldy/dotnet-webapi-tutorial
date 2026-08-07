@@ -311,26 +311,26 @@ Technical foundation: project scaffolding, EF Core/PostgreSQL setup, Docker, CI.
 
 ### Tasks
 
-- [ ] Create the solution (`dotnet new sln`) and the Web API project (`dotnet new webapi` targeting .NET 10)
-- [ ] NuGet packages: `Microsoft.EntityFrameworkCore.Design`, `Npgsql.EntityFrameworkCore.PostgreSQL`, `FluentValidation.AspNetCore`, `Mapster`, `Mapster.DependencyInjection`, `Swashbuckle.AspNetCore`, `Microsoft.AspNetCore.Authentication.JwtBearer`, `Microsoft.AspNetCore.Identity.EntityFrameworkCore`, `MailKit`
-- [ ] Test packages: `xunit`, `Moq`, `Microsoft.AspNetCore.Mvc.Testing`, `Testcontainers.PostgreSql`
-- [ ] Package layout above (`Controllers`, `Endpoints`, `Models`, `Dtos`, `Services`, `Repositories`, `Data`, `Middleware`, `Exceptions`)
-- [ ] `AppDbContext` with `DbSet<T>` for each entity, `Configurations/` folder with Fluent API mapping (no data annotations on the models themselves, to keep persistence concerns out of the domain classes)
-- [ ] `appsettings.json`/`appsettings.Development.json`: PostgreSQL connection string, JWT settings placeholders, SMTP settings placeholders (`Smtp:Host`, `Smtp:Port`, `Smtp:User`, `Smtp:Password`, `Smtp:From`), and app base URL used to build activation/reset links (`AppUrl:Frontend`)
-- [ ] Initial EF Core migration (`dotnet ef migrations add InitialCreate`)
-- [ ] `ExceptionHandlingMiddleware`, `ApiResponse<T>`, `PageResponse<T>`
-- [ ] `Program.cs`: `app.MapFallback(...)` returning a 404 `ApiResponse<object?>.Fail("Resource not found")` for any unmatched route, so an unknown URL stays consistent with the rest of the API's response envelope instead of falling back to the framework's plain 404
-- [ ] `MapsterConfig`: explicit `TypeAdapterConfig` registrations where property names diverge, registered in DI (`services.AddMapster()`)
-- [ ] Swagger UI configuration, including the "Authorize" button (Bearer JWT) for later use in `feature/auth`
-- [ ] ASP.NET Core Health Checks (`/health`)
-- [ ] `docker-compose.yml` (API + PostgreSQL), `Dockerfile` (multi-stage)
-- [ ] `.github/workflows/ci.yml`: `dotnet build` + `dotnet test`
-- [ ] `.github/workflows/pr-checks.yml`: validates every commit message on the PR range against the Conventional Commits pattern
-- [ ] `.github/PULL_REQUEST_TEMPLATE.md`: branch, task checklist, commit summary, test checklist, code review checklist
-- [ ] Test project scaffolding: `tests/DotnetWebApiTutorial.Tests` with `Controllers/`, `Endpoints/`, `Services/`, `Repositories/` folders wired into the solution
-- [ ] Unit tests: `ExceptionHandlingMiddleware` maps `ResourceNotFoundException` to 404, a FluentValidation failure to 400 with a field-level error list, `BusinessRuleException` to 422, and any other exception to 500, always inside an `ApiResponse<object?>` with `Success = false`
-- [ ] E2E test: `GET /health` returns 200
-- [ ] E2E test: an unmatched route returns 404 with the `ApiResponse<object?>` shape (`Success = false`), via the `MapFallback` handler
+- [x] Create the solution (`dotnet new sln`) and the Web API project (`dotnet new webapi` targeting .NET 10)
+- [x] NuGet packages: `Microsoft.EntityFrameworkCore.Design`, `Npgsql.EntityFrameworkCore.PostgreSQL`, `FluentValidation.AspNetCore`, `Mapster`, `Mapster.DependencyInjection`, `Swashbuckle.AspNetCore`, `Microsoft.AspNetCore.Authentication.JwtBearer`, `Microsoft.AspNetCore.Identity.EntityFrameworkCore`, `MailKit`
+- [x] Test packages: `xunit`, `Moq`, `Microsoft.AspNetCore.Mvc.Testing`, `Testcontainers.PostgreSql`
+- [x] Package layout above (`Controllers`, `Endpoints`, `Models`, `Dtos`, `Services`, `Repositories`, `Data`, `Middleware`, `Exceptions`)
+- [x] `AppDbContext` with `DbSet<T>` for each entity, `Configurations/` folder with Fluent API mapping (no data annotations on the models themselves, to keep persistence concerns out of the domain classes)
+- [x] `appsettings.json`/`appsettings.Development.json`: PostgreSQL connection string, JWT settings placeholders, SMTP settings placeholders (`Smtp:Host`, `Smtp:Port`, `Smtp:User`, `Smtp:Password`, `Smtp:From`), and app base URL used to build activation/reset links (`AppUrl:Frontend`)
+- [x] Initial EF Core migration (`dotnet ef migrations add InitialCreate`)
+- [x] `ExceptionHandlingMiddleware`, `ApiResponse<T>`, `PageResponse<T>`
+- [x] `Program.cs`: `app.MapFallback(...)` returning a 404 `ApiResponse<object?>.Fail("Resource not found")` for any unmatched route, so an unknown URL stays consistent with the rest of the API's response envelope instead of falling back to the framework's plain 404
+- [x] `MapsterConfig`: explicit `TypeAdapterConfig` registrations where property names diverge, registered in DI (`services.AddMapster()`)
+- [x] Swagger UI configuration, including the "Authorize" button (Bearer JWT) for later use in `feature/auth`
+- [x] ASP.NET Core Health Checks (`/health`)
+- [x] `docker-compose.yml` (API + PostgreSQL), `Dockerfile` (multi-stage)
+- [x] `.github/workflows/ci.yml`: `dotnet build` + `dotnet test`
+- [x] `.github/workflows/pr-checks.yml`: validates every commit message on the PR range against the Conventional Commits pattern
+- [x] `.github/PULL_REQUEST_TEMPLATE.md`: branch, task checklist, commit summary, test checklist, code review checklist
+- [x] Test project scaffolding: `tests/DotnetWebApiTutorial.Tests` with `Controllers/`, `Endpoints/`, `Services/`, `Repositories/` folders wired into the solution
+- [x] Unit tests: `ExceptionHandlingMiddleware` maps `ResourceNotFoundException` to 404, a FluentValidation failure to 400 with a field-level error list, `BusinessRuleException` to 422, and any other exception to 500, always inside an `ApiResponse<object?>` with `Success = false`
+- [x] E2E test: `GET /health` returns 200
+- [x] E2E test: an unmatched route returns 404 with the `ApiResponse<object?>` shape (`Success = false`), via the `MapFallback` handler
 
 ## feature/categories
 
@@ -348,14 +348,14 @@ Controllers style (`[ApiController]`).
 
 ### Tasks
 
-- [ ] `Category` model and EF Core configuration
-- [ ] `ICategoryRepository` + EF Core-based implementation
-- [ ] DTOs, Mapster mapping configuration, FluentValidation validator
-- [ ] `ICategoryService` interface + implementation (contract/implementation pattern, injected via the built-in DI container)
-- [ ] `CategoryController`
-- [ ] Unit tests (Moq): `CategoryService`: `GetAll` returns paginated results; `GetById` returns the item for a valid id and throws `ResourceNotFoundException` for an unknown one; `Create`/`Update` map and persist correctly; `Delete` removes the item
-- [ ] Integration tests (Testcontainers PostgreSQL): `CategoryRepository`: pagination query, constraints are enforced by the database
-- [ ] E2E tests (`WebApplicationFactory` + `HttpClient`): full CRUD lifecycle on `/api/v1/categories`; 404 `ApiResponse` for an unknown id
+- [x] `Category` model and EF Core configuration
+- [x] `ICategoryRepository` + EF Core-based implementation
+- [x] DTOs, Mapster mapping configuration, FluentValidation validator
+- [x] `ICategoryService` interface + implementation (contract/implementation pattern, injected via the built-in DI container)
+- [x] `CategoryController`
+- [x] Unit tests (Moq): `CategoryService`: `GetAll` returns paginated results; `GetById` returns the item for a valid id and throws `ResourceNotFoundException` for an unknown one; `Create`/`Update` map and persist correctly; `Delete` removes the item
+- [x] Integration tests (Testcontainers PostgreSQL): `CategoryRepository`: pagination query, constraints are enforced by the database
+- [x] E2E tests (`WebApplicationFactory` + `HttpClient`): full CRUD lifecycle on `/api/v1/categories`; 404 `ApiResponse` for an unknown id
 
 ## feature/products
 
@@ -373,15 +373,15 @@ Controllers style (`[ApiController]`). Depends on `feature/categories` (a produc
 
 ### Tasks
 
-- [ ] `Product` model and EF Core configuration (one-to-many relationship with `Category`)
-- [ ] `IProductRepository` + EF Core-based implementation
-- [ ] DTOs, Mapster mapping configuration, FluentValidation validator
-- [ ] `IProductService` interface + implementation (contract/implementation pattern, injected via the built-in DI container)
-- [ ] Business rule: deleting a category that still has products is forbidden (`BusinessRuleException`) — extends `CategoryService.Delete` now that `Product` exists
-- [ ] `ProductController`
-- [ ] Unit tests (Moq): `ProductService`: `GetAll` returns paginated results (including `categoryId` filter); `GetById` returns the item for a valid id and throws `ResourceNotFoundException` for an unknown one; `Create`/`Update` map and persist correctly; `CategoryService.Delete` on a category with products throws `BusinessRuleException`
-- [ ] Integration tests (Testcontainers PostgreSQL): `ProductRepository`: pagination query, category→product relationship loads correctly, unique/FK constraints are enforced by the database
-- [ ] E2E tests (`WebApplicationFactory` + `HttpClient`): full CRUD lifecycle on `/api/v1/products`; `categoryId` filter on the products list; 404 `ApiResponse` for an unknown id; 422 `ApiResponse` when deleting a category that still has products
+- [x] `Product` model and EF Core configuration (one-to-many relationship with `Category`)
+- [x] `IProductRepository` + EF Core-based implementation
+- [x] DTOs, Mapster mapping configuration, FluentValidation validator
+- [x] `IProductService` interface + implementation (contract/implementation pattern, injected via the built-in DI container)
+- [x] Business rule: deleting a category that still has products is forbidden (`BusinessRuleException`) — extends `CategoryService.Delete` now that `Product` exists
+- [x] `ProductController`
+- [x] Unit tests (Moq): `ProductService`: `GetAll` returns paginated results (including `categoryId` filter); `GetById` returns the item for a valid id and throws `ResourceNotFoundException` for an unknown one; `Create`/`Update` map and persist correctly; `CategoryService.Delete` on a category with products throws `BusinessRuleException`
+- [x] Integration tests (Testcontainers PostgreSQL): `ProductRepository`: pagination query, category→product relationship loads correctly, unique/FK constraints are enforced by the database
+- [x] E2E tests (`WebApplicationFactory` + `HttpClient`): full CRUD lifecycle on `/api/v1/products`; `categoryId` filter on the products list; 404 `ApiResponse` for an unknown id; 422 `ApiResponse` when deleting a category that still has products
 
 ## feature/customers
 
@@ -399,15 +399,15 @@ Minimal APIs style.
 
 ### Tasks
 
-- [ ] `Customer` model and EF Core configuration
-- [ ] `ICustomerRepository` + implementation
-- [ ] DTOs, Mapster mapping, FluentValidation validator (email uniqueness enforced in the service)
-- [ ] `ICustomerService` interface + implementation
-- [ ] `CustomerEndpoints.cs`: static `MapCustomerEndpoints(this IEndpointRouteBuilder app)` extension method, grouped under `/api/v1/customers` via `MapGroup`, one lambda per route, manual validation call (`IValidator<T>.ValidateAsync`) since Minimal APIs do not run FluentValidation automatically the way `[ApiController]` model binding does
-- [ ] Registered in `Program.cs` via `app.MapCustomerEndpoints()`
-- [ ] Unit tests (Moq): `CustomerService`: `Create`/`Update` throw a `BusinessRuleException` on a duplicate email (except when the email belongs to the same customer being updated); `GetAll` applies the `search` filter
-- [ ] Integration tests (Testcontainers PostgreSQL): `CustomerRepository`: name/email search query, unique email constraint enforced by the database
-- [ ] E2E tests (`WebApplicationFactory` + `HttpClient` against the Minimal API routes): full CRUD lifecycle on `/api/v1/customers`; `search` query parameter; 400 `ApiResponse` with field-level errors on manual validation failure (proves the Minimal API validation call actually runs); 409/422 on duplicate email
+- [x] `Customer` model and EF Core configuration
+- [x] `ICustomerRepository` + implementation
+- [x] DTOs, Mapster mapping, FluentValidation validator (email uniqueness enforced in the service)
+- [x] `ICustomerService` interface + implementation
+- [x] `CustomerEndpoints.cs`: static `MapCustomerEndpoints(this IEndpointRouteBuilder app)` extension method, grouped under `/api/v1/customers` via `MapGroup`, one lambda per route, manual validation call (`IValidator<T>.ValidateAsync`) since Minimal APIs do not run FluentValidation automatically the way `[ApiController]` model binding does
+- [x] Registered in `Program.cs` via `app.MapCustomerEndpoints()`
+- [x] Unit tests (Moq): `CustomerService`: `Create`/`Update` throw a `BusinessRuleException` on a duplicate email (except when the email belongs to the same customer being updated); `GetAll` applies the `search` filter
+- [x] Integration tests (Testcontainers PostgreSQL): `CustomerRepository`: name/email search query, unique email constraint enforced by the database
+- [x] E2E tests (`WebApplicationFactory` + `HttpClient` against the Minimal API routes): full CRUD lifecycle on `/api/v1/customers`; `search` query parameter; 400 `ApiResponse` with field-level errors on manual validation failure (proves the Minimal API validation call actually runs); 409/422 on duplicate email
 
 ## feature/orders
 
@@ -425,14 +425,14 @@ Controllers style.
 
 ### Tasks
 
-- [ ] `Order` model and EF Core configuration (foreign keys to `Customer` and `Product`)
-- [ ] `IOrderRepository` + implementation, with an EF Core query including related `Customer`/`Product` data (`Include`)
-- [ ] DTOs, Mapster mapping, FluentValidation validator
-- [ ] `IOrderService` interface + implementation: computes `Total = Quantity * Product.UnitPrice`, checks that the customer and product exist
-- [ ] `OrderController`
-- [ ] Unit tests (Moq): `OrderService`: `Total` is computed as `Quantity * Product.UnitPrice`; throws `ResourceNotFoundException` when the customer or product does not exist; recomputes `Total` on update when `Quantity` changes
-- [ ] Integration tests (Testcontainers PostgreSQL): `OrderRepository`: `Include`-based query returns the related `Customer`/`Product` data; `customerId`/`productId` filters
-- [ ] E2E tests (`WebApplicationFactory` + `HttpClient`): full CRUD lifecycle on `/api/v1/orders`; `POST` stores the correct computed `total`; `customerId`/`productId` filters on the list endpoint; 404 `ApiResponse` when creating an order for an unknown customer or product
+- [x] `Order` model and EF Core configuration (foreign keys to `Customer` and `Product`)
+- [x] `IOrderRepository` + implementation, with an EF Core query including related `Customer`/`Product` data (`Include`)
+- [x] DTOs, Mapster mapping, FluentValidation validator
+- [x] `IOrderService` interface + implementation: computes `Total = Quantity * Product.UnitPrice`, checks that the customer and product exist
+- [x] `OrderController`
+- [x] Unit tests (Moq): `OrderService`: `Total` is computed as `Quantity * Product.UnitPrice`; throws `ResourceNotFoundException` when the customer or product does not exist; recomputes `Total` on update when `Quantity` changes
+- [x] Integration tests (Testcontainers PostgreSQL): `OrderRepository`: `Include`-based query returns the related `Customer`/`Product` data; `customerId`/`productId` filters
+- [x] E2E tests (`WebApplicationFactory` + `HttpClient`): full CRUD lifecycle on `/api/v1/orders`; `POST` stores the correct computed `total`; `customerId`/`productId` filters on the list endpoint; 404 `ApiResponse` when creating an order for an unknown customer or product
 
 ## feature/auth
 
@@ -472,27 +472,27 @@ This tutorial builds `AppUser`/`AppRole` on top of ASP.NET Core Identity rather 
 
 ### Tasks
 
-- [ ] `AppUser : IdentityUser`, `AppRole : IdentityRole`, EF Core Identity configuration on `AppDbContext`
-- [ ] `Program.cs`: `AddIdentityCore<AppUser>()` (or `AddIdentity<AppUser, AppRole>()`) with `options.SignIn.RequireConfirmedEmail = true`, `AddEntityFrameworkStores<AppDbContext>()`, `AddDefaultTokenProviders()`
-- [ ] JWT issuance service (`IAuthService`/`AuthService`): generates a token with claims (`sub`, roles), signed with a symmetric key from configuration
-- [ ] `Program.cs`: `AddAuthentication().AddJwtBearer(...)`, `AddAuthorization` with role-based policies
-- [ ] `[Authorize]`/`[Authorize(Roles = "Admin")]` on controllers, equivalent authorization filter applied to the Minimal API customer endpoints (`RequireAuthorization("Admin")`)
-- [ ] `IEmailSender`/`SmtpEmailSender` (MailKit): reads `Smtp:*` settings from configuration, exposes `SendAsync(string to, string subject, string htmlBody)`
-- [ ] `IAuthService`/`AuthService` additions on top of `register`/`login`/`me`:
+- [x] `AppUser : IdentityUser`, `AppRole : IdentityRole`, EF Core Identity configuration on `AppDbContext`
+- [x] `Program.cs`: `AddIdentityCore<AppUser>()` (or `AddIdentity<AppUser, AppRole>()`) with `options.SignIn.RequireConfirmedEmail = true`, `AddEntityFrameworkStores<AppDbContext>()`, `AddDefaultTokenProviders()`
+- [x] JWT issuance service (`IAuthService`/`AuthService`): generates a token with claims (`sub`, roles), signed with a symmetric key from configuration
+- [x] `Program.cs`: `AddAuthentication().AddJwtBearer(...)`, `AddAuthorization` with role-based policies
+- [x] `[Authorize]`/`[Authorize(Roles = "Admin")]` on controllers, equivalent authorization filter applied to the Minimal API customer endpoints (`RequireAuthorization("Admin")`)
+- [x] `IEmailSender`/`SmtpEmailSender` (MailKit): reads `Smtp:*` settings from configuration, exposes `SendAsync(string to, string subject, string htmlBody)`
+- [x] `IAuthService`/`AuthService` additions on top of `register`/`login`/`me`:
   - `RegisterAsync`: creates the `AppUser` (unconfirmed), calls `UserManager.GenerateEmailConfirmationTokenAsync`, builds a confirmation link (`AppUrl:Frontend` + token, URL-encoded), sends it via `IEmailSender`
   - `ConfirmEmailAsync`: calls `UserManager.ConfirmEmailAsync(user, token)`
   - `ResendConfirmationAsync`: re-issues a fresh confirmation token if the account exists and is not yet confirmed (no-op response either way, to avoid leaking account existence)
   - `LoginAsync`: rejects with a clear error if `EmailConfirmed` is `false`, before checking the password
   - `ForgotPasswordAsync`: calls `UserManager.GeneratePasswordResetTokenAsync`, builds a reset link, sends it via `IEmailSender` (always returns a generic success message, whether or not the email exists, to avoid user enumeration)
   - `ResetPasswordAsync`: calls `UserManager.ResetPasswordAsync(user, token, newPassword)`
-- [ ] `ConfirmEmailRequest` (`email`, `token`), `ResendConfirmationRequest` (`email`), `ForgotPasswordRequest` (`email`), `ResetPasswordRequest` (`email`, `token`, `newPassword`) DTOs + FluentValidation validators
-- [ ] `AuthController` (`register`, `confirm-email`, `resend-confirmation`, `login`, `me`, `forgot-password`, `reset-password`)
-- [ ] Swagger UI: JWT Bearer security scheme wired to the "Authorize" button
-- [ ] Dev setup: point `Smtp:*` at a local catcher (e.g. [Mailpit](https://github.com/axllent/mailpit) via `docker-compose`, or [Mailtrap](https://mailtrap.io)) so confirmation/reset emails can be inspected without a real mailbox
-- [ ] Fake `IEmailSender` (captures sent messages instead of hitting SMTP) registered in the test `WebApplicationFactory`, used by both the integration and E2E tests below
-- [ ] Unit tests (Moq): `AuthService`: `RegisterAsync` creates the user disabled and calls `IEmailSender` with a confirmation link; `LoginAsync` throws when `EmailConfirmed` is `false`, before checking the password; `ForgotPasswordAsync` always returns the same generic message whether or not the account exists; `ResetPasswordAsync` calls `UserManager.ResetPasswordAsync` with the supplied token
-- [ ] Integration tests (Testcontainers PostgreSQL + Identity): role assignment persists in `AspNetUserRoles`; a test JWT issued directly against a known signing key is accepted by protected routes and rejected when the role claim doesn't match the required policy (no real login flow needed for these)
-- [ ] E2E tests (`WebApplicationFactory` + the fake `IEmailSender`): register → confirmation email captured → `confirm-email` with the captured token succeeds → `login` succeeds; `login` fails while the account is unconfirmed; `forgot-password` → `reset-password` with the captured token → `login` with the new password succeeds; `reset-password` with a stale/reused token fails; role-based access: `USER` gets 403 on `POST /categories`, `ADMIN` succeeds, unauthenticated gets 401 on `GET /customers`
+- [x] `ConfirmEmailRequest` (`email`, `token`), `ResendConfirmationRequest` (`email`), `ForgotPasswordRequest` (`email`), `ResetPasswordRequest` (`email`, `token`, `newPassword`) DTOs + FluentValidation validators
+- [x] `AuthController` (`register`, `confirm-email`, `resend-confirmation`, `login`, `me`, `forgot-password`, `reset-password`)
+- [x] Swagger UI: JWT Bearer security scheme wired to the "Authorize" button
+- [x] Dev setup: point `Smtp:*` at a local catcher (e.g. [Mailpit](https://github.com/axllent/mailpit) via `docker-compose`, or [Mailtrap](https://mailtrap.io)) so confirmation/reset emails can be inspected without a real mailbox
+- [x] Fake `IEmailSender` (captures sent messages instead of hitting SMTP) registered in the test `WebApplicationFactory`, used by both the integration and E2E tests below
+- [x] Unit tests (Moq): `AuthService`: `RegisterAsync` creates the user disabled and calls `IEmailSender` with a confirmation link; `LoginAsync` throws when `EmailConfirmed` is `false`, before checking the password; `ForgotPasswordAsync` always returns the same generic message whether or not the account exists; `ResetPasswordAsync` calls `UserManager.ResetPasswordAsync` with the supplied token
+- [x] Integration tests (Testcontainers PostgreSQL + Identity): role assignment persists in `AspNetUserRoles`; a test JWT issued directly against a known signing key is accepted by protected routes and rejected when the role claim doesn't match the required policy (no real login flow needed for these)
+- [x] E2E tests (`WebApplicationFactory` + the fake `IEmailSender`): register → confirmation email captured → `confirm-email` with the captured token succeeds → `login` succeeds; `login` fails while the account is unconfirmed; `forgot-password` → `reset-password` with the captured token → `login` with the new password succeeds; `reset-password` with a stale/reused token fails; role-based access: `USER` gets 403 on `POST /categories`, `ADMIN` succeeds, unauthenticated gets 401 on `GET /customers`
 
 ## Order of work
 
