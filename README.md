@@ -348,14 +348,14 @@ Controllers style (`[ApiController]`).
 
 ### Tasks
 
-- [ ] `Category` model and EF Core configuration
-- [ ] `ICategoryRepository` + EF Core-based implementation
-- [ ] DTOs, Mapster mapping configuration, FluentValidation validator
-- [ ] `ICategoryService` interface + implementation (contract/implementation pattern, injected via the built-in DI container)
-- [ ] `CategoryController`
-- [ ] Unit tests (Moq): `CategoryService`: `GetAll` returns paginated results; `GetById` returns the item for a valid id and throws `ResourceNotFoundException` for an unknown one; `Create`/`Update` map and persist correctly; `Delete` removes the item
-- [ ] Integration tests (Testcontainers PostgreSQL): `CategoryRepository`: pagination query, constraints are enforced by the database
-- [ ] E2E tests (`WebApplicationFactory` + `HttpClient`): full CRUD lifecycle on `/api/v1/categories`; 404 `ApiResponse` for an unknown id
+- [x] `Category` model and EF Core configuration
+- [x] `ICategoryRepository` + EF Core-based implementation
+- [x] DTOs, Mapster mapping configuration, FluentValidation validator
+- [x] `ICategoryService` interface + implementation (contract/implementation pattern, injected via the built-in DI container)
+- [x] `CategoryController`
+- [x] Unit tests (Moq): `CategoryService`: `GetAll` returns paginated results; `GetById` returns the item for a valid id and throws `ResourceNotFoundException` for an unknown one; `Create`/`Update` map and persist correctly; `Delete` removes the item
+- [x] Integration tests (Testcontainers PostgreSQL): `CategoryRepository`: pagination query, constraints are enforced by the database
+- [x] E2E tests (`WebApplicationFactory` + `HttpClient`): full CRUD lifecycle on `/api/v1/categories`; 404 `ApiResponse` for an unknown id
 
 ## feature/products
 
