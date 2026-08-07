@@ -472,27 +472,27 @@ This tutorial builds `AppUser`/`AppRole` on top of ASP.NET Core Identity rather 
 
 ### Tasks
 
-- [ ] `AppUser : IdentityUser`, `AppRole : IdentityRole`, EF Core Identity configuration on `AppDbContext`
-- [ ] `Program.cs`: `AddIdentityCore<AppUser>()` (or `AddIdentity<AppUser, AppRole>()`) with `options.SignIn.RequireConfirmedEmail = true`, `AddEntityFrameworkStores<AppDbContext>()`, `AddDefaultTokenProviders()`
-- [ ] JWT issuance service (`IAuthService`/`AuthService`): generates a token with claims (`sub`, roles), signed with a symmetric key from configuration
-- [ ] `Program.cs`: `AddAuthentication().AddJwtBearer(...)`, `AddAuthorization` with role-based policies
-- [ ] `[Authorize]`/`[Authorize(Roles = "Admin")]` on controllers, equivalent authorization filter applied to the Minimal API customer endpoints (`RequireAuthorization("Admin")`)
-- [ ] `IEmailSender`/`SmtpEmailSender` (MailKit): reads `Smtp:*` settings from configuration, exposes `SendAsync(string to, string subject, string htmlBody)`
-- [ ] `IAuthService`/`AuthService` additions on top of `register`/`login`/`me`:
+- [x] `AppUser : IdentityUser`, `AppRole : IdentityRole`, EF Core Identity configuration on `AppDbContext`
+- [x] `Program.cs`: `AddIdentityCore<AppUser>()` (or `AddIdentity<AppUser, AppRole>()`) with `options.SignIn.RequireConfirmedEmail = true`, `AddEntityFrameworkStores<AppDbContext>()`, `AddDefaultTokenProviders()`
+- [x] JWT issuance service (`IAuthService`/`AuthService`): generates a token with claims (`sub`, roles), signed with a symmetric key from configuration
+- [x] `Program.cs`: `AddAuthentication().AddJwtBearer(...)`, `AddAuthorization` with role-based policies
+- [x] `[Authorize]`/`[Authorize(Roles = "Admin")]` on controllers, equivalent authorization filter applied to the Minimal API customer endpoints (`RequireAuthorization("Admin")`)
+- [x] `IEmailSender`/`SmtpEmailSender` (MailKit): reads `Smtp:*` settings from configuration, exposes `SendAsync(string to, string subject, string htmlBody)`
+- [x] `IAuthService`/`AuthService` additions on top of `register`/`login`/`me`:
   - `RegisterAsync`: creates the `AppUser` (unconfirmed), calls `UserManager.GenerateEmailConfirmationTokenAsync`, builds a confirmation link (`AppUrl:Frontend` + token, URL-encoded), sends it via `IEmailSender`
   - `ConfirmEmailAsync`: calls `UserManager.ConfirmEmailAsync(user, token)`
   - `ResendConfirmationAsync`: re-issues a fresh confirmation token if the account exists and is not yet confirmed (no-op response either way, to avoid leaking account existence)
   - `LoginAsync`: rejects with a clear error if `EmailConfirmed` is `false`, before checking the password
   - `ForgotPasswordAsync`: calls `UserManager.GeneratePasswordResetTokenAsync`, builds a reset link, sends it via `IEmailSender` (always returns a generic success message, whether or not the email exists, to avoid user enumeration)
   - `ResetPasswordAsync`: calls `UserManager.ResetPasswordAsync(user, token, newPassword)`
-- [ ] `ConfirmEmailRequest` (`email`, `token`), `ResendConfirmationRequest` (`email`), `ForgotPasswordRequest` (`email`), `ResetPasswordRequest` (`email`, `token`, `newPassword`) DTOs + FluentValidation validators
-- [ ] `AuthController` (`register`, `confirm-email`, `resend-confirmation`, `login`, `me`, `forgot-password`, `reset-password`)
-- [ ] Swagger UI: JWT Bearer security scheme wired to the "Authorize" button
-- [ ] Dev setup: point `Smtp:*` at a local catcher (e.g. [Mailpit](https://github.com/axllent/mailpit) via `docker-compose`, or [Mailtrap](https://mailtrap.io)) so confirmation/reset emails can be inspected without a real mailbox
-- [ ] Fake `IEmailSender` (captures sent messages instead of hitting SMTP) registered in the test `WebApplicationFactory`, used by both the integration and E2E tests below
-- [ ] Unit tests (Moq): `AuthService`: `RegisterAsync` creates the user disabled and calls `IEmailSender` with a confirmation link; `LoginAsync` throws when `EmailConfirmed` is `false`, before checking the password; `ForgotPasswordAsync` always returns the same generic message whether or not the account exists; `ResetPasswordAsync` calls `UserManager.ResetPasswordAsync` with the supplied token
-- [ ] Integration tests (Testcontainers PostgreSQL + Identity): role assignment persists in `AspNetUserRoles`; a test JWT issued directly against a known signing key is accepted by protected routes and rejected when the role claim doesn't match the required policy (no real login flow needed for these)
-- [ ] E2E tests (`WebApplicationFactory` + the fake `IEmailSender`): register → confirmation email captured → `confirm-email` with the captured token succeeds → `login` succeeds; `login` fails while the account is unconfirmed; `forgot-password` → `reset-password` with the captured token → `login` with the new password succeeds; `reset-password` with a stale/reused token fails; role-based access: `USER` gets 403 on `POST /categories`, `ADMIN` succeeds, unauthenticated gets 401 on `GET /customers`
+- [x] `ConfirmEmailRequest` (`email`, `token`), `ResendConfirmationRequest` (`email`), `ForgotPasswordRequest` (`email`), `ResetPasswordRequest` (`email`, `token`, `newPassword`) DTOs + FluentValidation validators
+- [x] `AuthController` (`register`, `confirm-email`, `resend-confirmation`, `login`, `me`, `forgot-password`, `reset-password`)
+- [x] Swagger UI: JWT Bearer security scheme wired to the "Authorize" button
+- [x] Dev setup: point `Smtp:*` at a local catcher (e.g. [Mailpit](https://github.com/axllent/mailpit) via `docker-compose`, or [Mailtrap](https://mailtrap.io)) so confirmation/reset emails can be inspected without a real mailbox
+- [x] Fake `IEmailSender` (captures sent messages instead of hitting SMTP) registered in the test `WebApplicationFactory`, used by both the integration and E2E tests below
+- [x] Unit tests (Moq): `AuthService`: `RegisterAsync` creates the user disabled and calls `IEmailSender` with a confirmation link; `LoginAsync` throws when `EmailConfirmed` is `false`, before checking the password; `ForgotPasswordAsync` always returns the same generic message whether or not the account exists; `ResetPasswordAsync` calls `UserManager.ResetPasswordAsync` with the supplied token
+- [x] Integration tests (Testcontainers PostgreSQL + Identity): role assignment persists in `AspNetUserRoles`; a test JWT issued directly against a known signing key is accepted by protected routes and rejected when the role claim doesn't match the required policy (no real login flow needed for these)
+- [x] E2E tests (`WebApplicationFactory` + the fake `IEmailSender`): register → confirmation email captured → `confirm-email` with the captured token succeeds → `login` succeeds; `login` fails while the account is unconfirmed; `forgot-password` → `reset-password` with the captured token → `login` with the new password succeeds; `reset-password` with a stale/reused token fails; role-based access: `USER` gets 403 on `POST /categories`, `ADMIN` succeeds, unauthenticated gets 401 on `GET /customers`
 
 ## Order of work
 

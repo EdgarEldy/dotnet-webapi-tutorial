@@ -1,12 +1,19 @@
 using DotnetWebApiTutorial.Dtos.Common;
 using DotnetWebApiTutorial.Dtos.Order;
 using DotnetWebApiTutorial.Services.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace DotnetWebApiTutorial.Controllers;
 
+// Class-level [Authorize] requires any authenticated user by default (GET
+// actions below rely on just this). The more specific
+// [Authorize(Roles = "Admin")] on the write actions combines with it via AND,
+// which — since Admin membership already implies authentication — resolves
+// to "writes require the Admin role" without loosening the GET requirement.
 [ApiController]
 [Route("api/v1/orders")]
+[Authorize]
 public class OrderController(IOrderService orderService) : ControllerBase
 {
     [HttpGet]
@@ -30,6 +37,7 @@ public class OrderController(IOrderService orderService) : ControllerBase
     }
 
     [HttpPost]
+    [Authorize(Roles = "Admin")]
     public async Task<ActionResult<ApiResponse<OrderResponse>>> Create([FromBody] OrderRequest request)
     {
         var result = await orderService.CreateAsync(request);
@@ -41,6 +49,7 @@ public class OrderController(IOrderService orderService) : ControllerBase
     }
 
     [HttpPut("{id:long}")]
+    [Authorize(Roles = "Admin")]
     public async Task<ActionResult<ApiResponse<OrderResponse>>> Update(long id, [FromBody] OrderRequest request)
     {
         var result = await orderService.UpdateAsync(id, request);
@@ -49,6 +58,7 @@ public class OrderController(IOrderService orderService) : ControllerBase
     }
 
     [HttpDelete("{id:long}")]
+    [Authorize(Roles = "Admin")]
     public async Task<ActionResult<ApiResponse<object?>>> Delete(long id)
     {
         await orderService.DeleteAsync(id);

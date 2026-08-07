@@ -1,6 +1,7 @@
 using DotnetWebApiTutorial.Dtos.Category;
 using DotnetWebApiTutorial.Dtos.Common;
 using DotnetWebApiTutorial.Services.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace DotnetWebApiTutorial.Controllers;
@@ -28,6 +29,7 @@ public class CategoryController(ICategoryService categoryService) : ControllerBa
     }
 
     [HttpPost]
+    [Authorize(Roles = "Admin")]
     public async Task<ActionResult<ApiResponse<CategoryResponse>>> Create([FromBody] CategoryRequest request)
     {
         var result = await categoryService.CreateAsync(request);
@@ -39,6 +41,7 @@ public class CategoryController(ICategoryService categoryService) : ControllerBa
     }
 
     [HttpPut("{id:long}")]
+    [Authorize(Roles = "Admin")]
     public async Task<ActionResult<ApiResponse<CategoryResponse>>> Update(long id, [FromBody] CategoryRequest request)
     {
         var result = await categoryService.UpdateAsync(id, request);
@@ -47,6 +50,7 @@ public class CategoryController(ICategoryService categoryService) : ControllerBa
     }
 
     [HttpDelete("{id:long}")]
+    [Authorize(Roles = "Admin")]
     public async Task<ActionResult<ApiResponse<object?>>> Delete(long id)
     {
         await categoryService.DeleteAsync(id);

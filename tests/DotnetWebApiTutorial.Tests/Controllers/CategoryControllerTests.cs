@@ -3,6 +3,7 @@ using System.Net.Http.Json;
 using System.Text.Json;
 using DotnetWebApiTutorial.Dtos.Category;
 using DotnetWebApiTutorial.Dtos.Common;
+using DotnetWebApiTutorial.Tests.Infrastructure;
 
 namespace DotnetWebApiTutorial.Tests.Controllers;
 
@@ -17,7 +18,7 @@ public class CategoryControllerTests(CustomWebApplicationFactory factory) : ICla
     [Fact]
     public async Task FullCrudLifecycle_SucceedsWithApiResponseEnvelope()
     {
-        var client = factory.CreateClient();
+        var client = await factory.CreateAuthenticatedClientAsync("Admin");
 
         // Create
         var createResponse = await client.PostAsJsonAsync(BaseUrl, new CategoryRequest("Lifecycle Category"));
@@ -76,7 +77,7 @@ public class CategoryControllerTests(CustomWebApplicationFactory factory) : ICla
     [Fact]
     public async Task GetById_ReturnsNotFoundApiResponse_ForUnknownId()
     {
-        var client = factory.CreateClient();
+        var client = await factory.CreateAuthenticatedClientAsync("Admin");
 
         var response = await client.GetAsync($"{BaseUrl}/999999");
 
@@ -89,7 +90,7 @@ public class CategoryControllerTests(CustomWebApplicationFactory factory) : ICla
     [Fact]
     public async Task Update_ReturnsNotFoundApiResponse_ForUnknownId()
     {
-        var client = factory.CreateClient();
+        var client = await factory.CreateAuthenticatedClientAsync("Admin");
 
         var response = await client.PutAsJsonAsync($"{BaseUrl}/999999", new CategoryRequest("Doesn't Matter"));
 
@@ -102,7 +103,7 @@ public class CategoryControllerTests(CustomWebApplicationFactory factory) : ICla
     [Fact]
     public async Task Delete_ReturnsNotFoundApiResponse_ForUnknownId()
     {
-        var client = factory.CreateClient();
+        var client = await factory.CreateAuthenticatedClientAsync("Admin");
 
         var response = await client.DeleteAsync($"{BaseUrl}/999999");
 

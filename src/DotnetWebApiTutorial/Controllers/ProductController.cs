@@ -1,6 +1,7 @@
 using DotnetWebApiTutorial.Dtos.Common;
 using DotnetWebApiTutorial.Dtos.Product;
 using DotnetWebApiTutorial.Services.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace DotnetWebApiTutorial.Controllers;
@@ -29,6 +30,7 @@ public class ProductController(IProductService productService) : ControllerBase
     }
 
     [HttpPost]
+    [Authorize(Roles = "Admin")]
     public async Task<ActionResult<ApiResponse<ProductResponse>>> Create([FromBody] ProductRequest request)
     {
         var result = await productService.CreateAsync(request);
@@ -40,6 +42,7 @@ public class ProductController(IProductService productService) : ControllerBase
     }
 
     [HttpPut("{id:long}")]
+    [Authorize(Roles = "Admin")]
     public async Task<ActionResult<ApiResponse<ProductResponse>>> Update(long id, [FromBody] ProductRequest request)
     {
         var result = await productService.UpdateAsync(id, request);
@@ -48,6 +51,7 @@ public class ProductController(IProductService productService) : ControllerBase
     }
 
     [HttpDelete("{id:long}")]
+    [Authorize(Roles = "Admin")]
     public async Task<ActionResult<ApiResponse<object?>>> Delete(long id)
     {
         await productService.DeleteAsync(id);

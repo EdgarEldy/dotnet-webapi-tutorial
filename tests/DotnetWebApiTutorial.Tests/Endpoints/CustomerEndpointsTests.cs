@@ -4,6 +4,7 @@ using System.Text.Json;
 using DotnetWebApiTutorial.Dtos.Common;
 using DotnetWebApiTutorial.Dtos.Customer;
 using DotnetWebApiTutorial.Tests.Controllers;
+using DotnetWebApiTutorial.Tests.Infrastructure;
 
 namespace DotnetWebApiTutorial.Tests.Endpoints;
 
@@ -18,7 +19,7 @@ public class CustomerEndpointsTests(CustomWebApplicationFactory factory) : IClas
     [Fact]
     public async Task FullCrudLifecycle_SucceedsWithApiResponseEnvelope()
     {
-        var client = factory.CreateClient();
+        var client = await factory.CreateAuthenticatedClientAsync("Admin");
 
         // Create
         var createResponse = await client.PostAsJsonAsync(
@@ -83,7 +84,7 @@ public class CustomerEndpointsTests(CustomWebApplicationFactory factory) : IClas
     [Fact]
     public async Task GetAll_FiltersBySearchTerm()
     {
-        var client = factory.CreateClient();
+        var client = await factory.CreateAuthenticatedClientAsync("Admin");
         var uniqueTag = Guid.NewGuid().ToString("N")[..8];
 
         var matchingResponse = await client.PostAsJsonAsync(
@@ -109,7 +110,7 @@ public class CustomerEndpointsTests(CustomWebApplicationFactory factory) : IClas
     [Fact]
     public async Task GetById_ReturnsNotFoundApiResponse_ForUnknownId()
     {
-        var client = factory.CreateClient();
+        var client = await factory.CreateAuthenticatedClientAsync("Admin");
 
         var response = await client.GetAsync($"{BaseUrl}/999999");
 
@@ -122,7 +123,7 @@ public class CustomerEndpointsTests(CustomWebApplicationFactory factory) : IClas
     [Fact]
     public async Task Update_ReturnsNotFoundApiResponse_ForUnknownId()
     {
-        var client = factory.CreateClient();
+        var client = await factory.CreateAuthenticatedClientAsync("Admin");
 
         var response = await client.PutAsJsonAsync(
             $"{BaseUrl}/999999",
@@ -137,7 +138,7 @@ public class CustomerEndpointsTests(CustomWebApplicationFactory factory) : IClas
     [Fact]
     public async Task Delete_ReturnsNotFoundApiResponse_ForUnknownId()
     {
-        var client = factory.CreateClient();
+        var client = await factory.CreateAuthenticatedClientAsync("Admin");
 
         var response = await client.DeleteAsync($"{BaseUrl}/999999");
 
@@ -154,7 +155,7 @@ public class CustomerEndpointsTests(CustomWebApplicationFactory factory) : IClas
         // performs its manual IValidator<CustomerRequest>.ValidateAsync call
         // — FluentValidation does not run automatically outside [ApiController]
         // model binding for Minimal APIs, unlike Controllers.
-        var client = factory.CreateClient();
+        var client = await factory.CreateAuthenticatedClientAsync("Admin");
 
         var response = await client.PostAsJsonAsync(
             BaseUrl,
@@ -175,7 +176,7 @@ public class CustomerEndpointsTests(CustomWebApplicationFactory factory) : IClas
     [Fact]
     public async Task Create_ReturnsUnprocessableEntityApiResponse_WhenEmailAlreadyExists()
     {
-        var client = factory.CreateClient();
+        var client = await factory.CreateAuthenticatedClientAsync("Admin");
         var email = $"duplicate.{Guid.NewGuid():N}@example.com";
 
         var firstResponse = await client.PostAsJsonAsync(
@@ -198,7 +199,7 @@ public class CustomerEndpointsTests(CustomWebApplicationFactory factory) : IClas
     [Fact]
     public async Task Update_ReturnsUnprocessableEntityApiResponse_WhenEmailBelongsToAnotherCustomer()
     {
-        var client = factory.CreateClient();
+        var client = await factory.CreateAuthenticatedClientAsync("Admin");
         var tag = Guid.NewGuid().ToString("N")[..8];
 
         var firstResponse = await client.PostAsJsonAsync(
@@ -232,7 +233,7 @@ public class CustomerEndpointsTests(CustomWebApplicationFactory factory) : IClas
         // The nuance the README explicitly calls out: re-submitting the
         // customer's own current email on update must not be treated as a
         // duplicate.
-        var client = factory.CreateClient();
+        var client = await factory.CreateAuthenticatedClientAsync("Admin");
         var email = $"self.{Guid.NewGuid():N}@example.com";
 
         var createResponse = await client.PostAsJsonAsync(

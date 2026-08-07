@@ -20,14 +20,14 @@ public static class CustomerEndpoints
             var result = await customerService.GetAllAsync(page, pageSize, search);
 
             return Results.Ok(ApiResponse<PageResponse<CustomerResponse>>.Ok(result, "Customers retrieved successfully"));
-        });
+        }).RequireAuthorization();
 
         group.MapGet("/{id:long}", async (long id, ICustomerService customerService) =>
         {
             var result = await customerService.GetByIdAsync(id);
 
             return Results.Ok(ApiResponse<CustomerResponse>.Ok(result, "Customer retrieved successfully"));
-        });
+        }).RequireAuthorization();
 
         group.MapPost("/", async (
             CustomerRequest request,
@@ -39,7 +39,7 @@ public static class CustomerEndpoints
             var result = await customerService.CreateAsync(request);
 
             return Results.Created($"/api/v1/customers/{result.Id}", ApiResponse<CustomerResponse>.Ok(result, "Customer created successfully"));
-        });
+        }).RequireAuthorization(policy => policy.RequireRole("Admin"));
 
         group.MapPut("/{id:long}", async (
             long id,
@@ -52,14 +52,14 @@ public static class CustomerEndpoints
             var result = await customerService.UpdateAsync(id, request);
 
             return Results.Ok(ApiResponse<CustomerResponse>.Ok(result, "Customer updated successfully"));
-        });
+        }).RequireAuthorization(policy => policy.RequireRole("Admin"));
 
         group.MapDelete("/{id:long}", async (long id, ICustomerService customerService) =>
         {
             await customerService.DeleteAsync(id);
 
             return Results.Ok(ApiResponse<object?>.Ok(null, "Customer deleted successfully"));
-        });
+        }).RequireAuthorization(policy => policy.RequireRole("Admin"));
 
         return app;
     }

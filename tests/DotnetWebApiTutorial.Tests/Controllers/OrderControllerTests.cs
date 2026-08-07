@@ -6,6 +6,7 @@ using DotnetWebApiTutorial.Dtos.Common;
 using DotnetWebApiTutorial.Dtos.Customer;
 using DotnetWebApiTutorial.Dtos.Order;
 using DotnetWebApiTutorial.Dtos.Product;
+using DotnetWebApiTutorial.Tests.Infrastructure;
 
 namespace DotnetWebApiTutorial.Tests.Controllers;
 
@@ -48,7 +49,7 @@ public class OrderControllerTests(CustomWebApplicationFactory factory) : IClassF
     [Fact]
     public async Task FullCrudLifecycle_SucceedsWithApiResponseEnvelope()
     {
-        var client = factory.CreateClient();
+        var client = await factory.CreateAuthenticatedClientAsync("Admin");
         var categoryId = await CreateCategoryAsync(client, "Order Lifecycle Category");
         var product = await CreateProductAsync(client, categoryId, "Lifecycle Product", 19.99);
         var customerId = await CreateCustomerAsync(client, "Lifecycle");
@@ -116,7 +117,7 @@ public class OrderControllerTests(CustomWebApplicationFactory factory) : IClassF
     [Fact]
     public async Task Create_StoresCorrectComputedTotal()
     {
-        var client = factory.CreateClient();
+        var client = await factory.CreateAuthenticatedClientAsync("Admin");
         var categoryId = await CreateCategoryAsync(client, "Total Computation Category");
         var product = await CreateProductAsync(client, categoryId, "Priced Product", 12.50);
         var customerId = await CreateCustomerAsync(client, "Total");
@@ -133,7 +134,7 @@ public class OrderControllerTests(CustomWebApplicationFactory factory) : IClassF
     [Fact]
     public async Task GetAll_FiltersByCustomerIdAndProductId()
     {
-        var client = factory.CreateClient();
+        var client = await factory.CreateAuthenticatedClientAsync("Admin");
         var categoryId = await CreateCategoryAsync(client, "Filter Category");
         var productA = await CreateProductAsync(client, categoryId, "Filter Product A", 10.00);
         var productB = await CreateProductAsync(client, categoryId, "Filter Product B", 20.00);
@@ -163,7 +164,7 @@ public class OrderControllerTests(CustomWebApplicationFactory factory) : IClassF
     [Fact]
     public async Task Create_ReturnsNotFoundApiResponse_WhenCustomerDoesNotExist()
     {
-        var client = factory.CreateClient();
+        var client = await factory.CreateAuthenticatedClientAsync("Admin");
         var categoryId = await CreateCategoryAsync(client, "Unknown Customer Category");
         var product = await CreateProductAsync(client, categoryId, "Unknown Customer Product", 9.99);
 
@@ -178,7 +179,7 @@ public class OrderControllerTests(CustomWebApplicationFactory factory) : IClassF
     [Fact]
     public async Task Create_ReturnsNotFoundApiResponse_WhenProductDoesNotExist()
     {
-        var client = factory.CreateClient();
+        var client = await factory.CreateAuthenticatedClientAsync("Admin");
         var customerId = await CreateCustomerAsync(client, "UnknownProduct");
 
         var response = await client.PostAsJsonAsync(OrdersBaseUrl, new OrderRequest(customerId, 999999, 1));
@@ -192,7 +193,7 @@ public class OrderControllerTests(CustomWebApplicationFactory factory) : IClassF
     [Fact]
     public async Task GetById_ReturnsNotFoundApiResponse_ForUnknownId()
     {
-        var client = factory.CreateClient();
+        var client = await factory.CreateAuthenticatedClientAsync("Admin");
 
         var response = await client.GetAsync($"{OrdersBaseUrl}/999999");
 
@@ -205,7 +206,7 @@ public class OrderControllerTests(CustomWebApplicationFactory factory) : IClassF
     [Fact]
     public async Task Update_ReturnsNotFoundApiResponse_ForUnknownId()
     {
-        var client = factory.CreateClient();
+        var client = await factory.CreateAuthenticatedClientAsync("Admin");
         var categoryId = await CreateCategoryAsync(client, "Update NotFound Category");
         var product = await CreateProductAsync(client, categoryId, "Update NotFound Product", 9.99);
         var customerId = await CreateCustomerAsync(client, "UpdateNotFound");
@@ -221,7 +222,7 @@ public class OrderControllerTests(CustomWebApplicationFactory factory) : IClassF
     [Fact]
     public async Task Delete_ReturnsNotFoundApiResponse_ForUnknownId()
     {
-        var client = factory.CreateClient();
+        var client = await factory.CreateAuthenticatedClientAsync("Admin");
 
         var response = await client.DeleteAsync($"{OrdersBaseUrl}/999999");
 
