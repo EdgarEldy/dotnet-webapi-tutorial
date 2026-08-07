@@ -425,14 +425,14 @@ Controllers style.
 
 ### Tasks
 
-- [ ] `Order` model and EF Core configuration (foreign keys to `Customer` and `Product`)
-- [ ] `IOrderRepository` + implementation, with an EF Core query including related `Customer`/`Product` data (`Include`)
-- [ ] DTOs, Mapster mapping, FluentValidation validator
-- [ ] `IOrderService` interface + implementation: computes `Total = Quantity * Product.UnitPrice`, checks that the customer and product exist
-- [ ] `OrderController`
-- [ ] Unit tests (Moq): `OrderService`: `Total` is computed as `Quantity * Product.UnitPrice`; throws `ResourceNotFoundException` when the customer or product does not exist; recomputes `Total` on update when `Quantity` changes
-- [ ] Integration tests (Testcontainers PostgreSQL): `OrderRepository`: `Include`-based query returns the related `Customer`/`Product` data; `customerId`/`productId` filters
-- [ ] E2E tests (`WebApplicationFactory` + `HttpClient`): full CRUD lifecycle on `/api/v1/orders`; `POST` stores the correct computed `total`; `customerId`/`productId` filters on the list endpoint; 404 `ApiResponse` when creating an order for an unknown customer or product
+- [x] `Order` model and EF Core configuration (foreign keys to `Customer` and `Product`)
+- [x] `IOrderRepository` + implementation, with an EF Core query including related `Customer`/`Product` data (`Include`)
+- [x] DTOs, Mapster mapping, FluentValidation validator
+- [x] `IOrderService` interface + implementation: computes `Total = Quantity * Product.UnitPrice`, checks that the customer and product exist
+- [x] `OrderController`
+- [x] Unit tests (Moq): `OrderService`: `Total` is computed as `Quantity * Product.UnitPrice`; throws `ResourceNotFoundException` when the customer or product does not exist; recomputes `Total` on update when `Quantity` changes
+- [x] Integration tests (Testcontainers PostgreSQL): `OrderRepository`: `Include`-based query returns the related `Customer`/`Product` data; `customerId`/`productId` filters
+- [x] E2E tests (`WebApplicationFactory` + `HttpClient`): full CRUD lifecycle on `/api/v1/orders`; `POST` stores the correct computed `total`; `customerId`/`productId` filters on the list endpoint; 404 `ApiResponse` when creating an order for an unknown customer or product
 
 ## feature/auth
 
