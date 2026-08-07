@@ -4,6 +4,7 @@ using System.Text.Json;
 using DotnetWebApiTutorial.Dtos.Category;
 using DotnetWebApiTutorial.Dtos.Common;
 using DotnetWebApiTutorial.Dtos.Product;
+using DotnetWebApiTutorial.Tests.Infrastructure;
 
 namespace DotnetWebApiTutorial.Tests.Controllers;
 
@@ -26,7 +27,7 @@ public class ProductControllerTests(CustomWebApplicationFactory factory) : IClas
     [Fact]
     public async Task FullCrudLifecycle_SucceedsWithApiResponseEnvelope()
     {
-        var client = factory.CreateClient();
+        var client = await factory.CreateAuthenticatedClientAsync("Admin");
         var categoryId = await CreateCategoryAsync(client, "Product Lifecycle Category");
 
         // Create
@@ -89,7 +90,7 @@ public class ProductControllerTests(CustomWebApplicationFactory factory) : IClas
     [Fact]
     public async Task GetAll_FiltersByCategoryId()
     {
-        var client = factory.CreateClient();
+        var client = await factory.CreateAuthenticatedClientAsync("Admin");
         var categoryAId = await CreateCategoryAsync(client, "Filter Category A");
         var categoryBId = await CreateCategoryAsync(client, "Filter Category B");
 
@@ -112,7 +113,7 @@ public class ProductControllerTests(CustomWebApplicationFactory factory) : IClas
     [Fact]
     public async Task GetById_ReturnsNotFoundApiResponse_ForUnknownId()
     {
-        var client = factory.CreateClient();
+        var client = await factory.CreateAuthenticatedClientAsync("Admin");
 
         var response = await client.GetAsync($"{ProductsBaseUrl}/999999");
 
@@ -125,7 +126,7 @@ public class ProductControllerTests(CustomWebApplicationFactory factory) : IClas
     [Fact]
     public async Task Update_ReturnsNotFoundApiResponse_ForUnknownId()
     {
-        var client = factory.CreateClient();
+        var client = await factory.CreateAuthenticatedClientAsync("Admin");
         var categoryId = await CreateCategoryAsync(client, "Update NotFound Category");
 
         var response = await client.PutAsJsonAsync($"{ProductsBaseUrl}/999999", new ProductRequest(categoryId, "Doesn't Matter", 9.99));
@@ -139,7 +140,7 @@ public class ProductControllerTests(CustomWebApplicationFactory factory) : IClas
     [Fact]
     public async Task Delete_ReturnsNotFoundApiResponse_ForUnknownId()
     {
-        var client = factory.CreateClient();
+        var client = await factory.CreateAuthenticatedClientAsync("Admin");
 
         var response = await client.DeleteAsync($"{ProductsBaseUrl}/999999");
 
@@ -152,7 +153,7 @@ public class ProductControllerTests(CustomWebApplicationFactory factory) : IClas
     [Fact]
     public async Task Create_ReturnsNotFoundApiResponse_WhenCategoryDoesNotExist()
     {
-        var client = factory.CreateClient();
+        var client = await factory.CreateAuthenticatedClientAsync("Admin");
 
         var response = await client.PostAsJsonAsync(ProductsBaseUrl, new ProductRequest(999999, "Orphan Product", 9.99));
 
@@ -165,7 +166,7 @@ public class ProductControllerTests(CustomWebApplicationFactory factory) : IClas
     [Fact]
     public async Task DeleteCategory_ReturnsUnprocessableEntityApiResponse_WhenCategoryStillHasProducts()
     {
-        var client = factory.CreateClient();
+        var client = await factory.CreateAuthenticatedClientAsync("Admin");
         var categoryId = await CreateCategoryAsync(client, "Category With Products");
         var createProductResponse = await client.PostAsJsonAsync(ProductsBaseUrl, new ProductRequest(categoryId, "Blocking Product", 9.99));
         Assert.Equal(HttpStatusCode.Created, createProductResponse.StatusCode);
