@@ -1,5 +1,6 @@
 using DotnetWebApiTutorial.Data;
 using DotnetWebApiTutorial.Dtos.Common;
+using DotnetWebApiTutorial.Endpoints;
 using DotnetWebApiTutorial.Mapping;
 using DotnetWebApiTutorial.Middleware;
 using DotnetWebApiTutorial.Repositories.Implementations;
@@ -35,6 +36,8 @@ builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
 builder.Services.AddScoped<ICategoryService, CategoryService>();
 builder.Services.AddScoped<IProductRepository, ProductRepository>();
 builder.Services.AddScoped<IProductService, ProductService>();
+builder.Services.AddScoped<ICustomerRepository, CustomerRepository>();
+builder.Services.AddScoped<ICustomerService, CustomerService>();
 
 // Mapster
 var mapsterConfig = TypeAdapterConfig.GlobalSettings;
@@ -82,6 +85,8 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.MapControllers();
+
+app.MapCustomerEndpoints();
 
 app.MapHealthChecks("/health");
 

@@ -399,15 +399,15 @@ Minimal APIs style.
 
 ### Tasks
 
-- [ ] `Customer` model and EF Core configuration
-- [ ] `ICustomerRepository` + implementation
-- [ ] DTOs, Mapster mapping, FluentValidation validator (email uniqueness enforced in the service)
-- [ ] `ICustomerService` interface + implementation
-- [ ] `CustomerEndpoints.cs`: static `MapCustomerEndpoints(this IEndpointRouteBuilder app)` extension method, grouped under `/api/v1/customers` via `MapGroup`, one lambda per route, manual validation call (`IValidator<T>.ValidateAsync`) since Minimal APIs do not run FluentValidation automatically the way `[ApiController]` model binding does
-- [ ] Registered in `Program.cs` via `app.MapCustomerEndpoints()`
-- [ ] Unit tests (Moq): `CustomerService`: `Create`/`Update` throw a `BusinessRuleException` on a duplicate email (except when the email belongs to the same customer being updated); `GetAll` applies the `search` filter
-- [ ] Integration tests (Testcontainers PostgreSQL): `CustomerRepository`: name/email search query, unique email constraint enforced by the database
-- [ ] E2E tests (`WebApplicationFactory` + `HttpClient` against the Minimal API routes): full CRUD lifecycle on `/api/v1/customers`; `search` query parameter; 400 `ApiResponse` with field-level errors on manual validation failure (proves the Minimal API validation call actually runs); 409/422 on duplicate email
+- [x] `Customer` model and EF Core configuration
+- [x] `ICustomerRepository` + implementation
+- [x] DTOs, Mapster mapping, FluentValidation validator (email uniqueness enforced in the service)
+- [x] `ICustomerService` interface + implementation
+- [x] `CustomerEndpoints.cs`: static `MapCustomerEndpoints(this IEndpointRouteBuilder app)` extension method, grouped under `/api/v1/customers` via `MapGroup`, one lambda per route, manual validation call (`IValidator<T>.ValidateAsync`) since Minimal APIs do not run FluentValidation automatically the way `[ApiController]` model binding does
+- [x] Registered in `Program.cs` via `app.MapCustomerEndpoints()`
+- [x] Unit tests (Moq): `CustomerService`: `Create`/`Update` throw a `BusinessRuleException` on a duplicate email (except when the email belongs to the same customer being updated); `GetAll` applies the `search` filter
+- [x] Integration tests (Testcontainers PostgreSQL): `CustomerRepository`: name/email search query, unique email constraint enforced by the database
+- [x] E2E tests (`WebApplicationFactory` + `HttpClient` against the Minimal API routes): full CRUD lifecycle on `/api/v1/customers`; `search` query parameter; 400 `ApiResponse` with field-level errors on manual validation failure (proves the Minimal API validation call actually runs); 409/422 on duplicate email
 
 ## feature/orders
 
